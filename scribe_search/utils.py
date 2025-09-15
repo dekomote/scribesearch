@@ -10,10 +10,10 @@ def load_source(source_type: Literal["srt", "youtube", "video"], sources: list[s
 
 
 def scribe_search(
-    source_type: Literal["srt", "youtube", "video"], source: list[str], query: str, top: int = 5
+    source_type: Literal["srt", "youtube", "video"], sources: list[str], query: str, top: int = 5
 ) -> Iterable[Result]:
 
-    subs = list(load_source(source_type, source))
+    subs = list(load_source(source_type, sources))
 
     # faster
     from scribe_search.search import build_faiss_index, make_sentence_chunks, semantic_search
