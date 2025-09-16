@@ -37,6 +37,42 @@ def make_sentence_chunks(subs: Iterable[Sub]) -> list[Chunk]:
     From a list of Subs, return a list of Chunks. A chunk is a group of
     sentences in a time interval
     """
+    subs = list(subs)
+    if not subs:
+        return []
+
+    all_text = " ".join(sub.text for sub in subs)
+    has_punctuation = any(char in all_text for char in ".!?")
+
+    if subs[0].source_type == "youtube" and not has_punctuation:
+        chunks = []
+        group_size = 2  # I just thought 2 is best for now. Youtube captions most often don't have punctuation. so I treat each cap as a 1/3 chunk.
+
+        for i in range(0, len(subs), group_size):
+            group = subs[i : i + group_size]
+            texts = []
+            start_time = None
+            end_time = None
+
+            for sub in group:
+                text = sub.text.replace("\n", " ").strip()
+                if text:
+                    texts.append(text)
+                    if start_time is None:
+                        start_time = sub.start
+                    end_time = sub.end
+
+            if texts and start_time is not None:
+                chunks.append(
+                    Chunk(
+                        text=" ".join(texts),
+                        start=start_time,
+                        end=end_time,
+                        source=group[0].source,
+                        source_type=group[0].source_type,
+                    )
+                )
+        return chunks
 
     chunks = []
 
