@@ -7,9 +7,9 @@ def parse_args() -> argparse.Namespace:
         "--source-type",
         "-t",
         type=str,
-        choices=["srt", "youtube", "video"],
-        default="srt",
-        help="Source type, srt file, youtube or local video. Defaults to srt.",
+        choices=["srt", "youtube", "video", "auto"],
+        default="auto",
+        help="Source type, srt file, youtube or local video. Defaults to auto and tries to infer the source.",
     )
     parser.add_argument("source", type=str, nargs="+", help="YouTube URLs, path to .srt files, or local video files")
     parser.add_argument("--query", "-q", type=str, help="Semantic search query")
